@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahabat Simbiosis AI - Belajar IPAS Kelas V SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-dark: #2e7d32;
+      --green-main: #43a047;
+      --green-light: #e8f5e9;
+      --green-soft: #c8e6c9;
+      --blue-dark: #0277bd;
+      --blue-main: #039be5;
+      --blue-light: #e1f5fe;
+      --yellow-dark: #f9a825;
+      --yellow-main: #fdd835;
+      --yellow-light: #fffde7;
+      --text-dark: #1f3a2e;
+      --text-muted: #557063;
+      --white: #ffffff;
+      --shadow-soft: 0 10px 30px rgba(46, 125, 50, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e1f5fe 0%, #e8f5e9 50%, #fffde7 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Container Utama */
+    .app-wrapper {
+      width: 100%;
+      max-width: 920px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 4px solid #c8e6c9;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ================= HALAMAN PEMBUKA ================= */
+    #welcome-screen {
+      padding: 40px 28px;
+      text-align: center;
+      background: linear-gradient(180deg, #e1f5fe 0%, #ffffff 45%, #e8f5e9 100%);
+    }
+
+    .mascot-badge {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+      background: var(--yellow-light);
+      border: 4px solid var(--yellow-main);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(253, 216, 53, 0.35);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .badge-kelas {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2px solid #81d4fa;
+      margin-bottom: 14px;
+    }
+
+    #welcome-screen h1 {
+      font-size: 2.3rem;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+
+    .welcome-desc {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .feature-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .preview-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 2px solid var(--green-soft);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .preview-card span {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .preview-card h3 {
+      font-size: 1.05rem;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .preview-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .btn-start {
+      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      color: var(--white);
+      border: none;
+      padding: 16px 36px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #1b5e20, 0 10px 20px rgba(46, 125, 50, 0.25);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-start:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #1b5e20;
+    }
+
+    /* ================= HALAMAN APLIKASI UTAMA ================= */
+    #app-screen {
+      display: none;
+      flex-direction: column;
+      height: 88vh;
+      max-height: 780px;
+      min-height: 580px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(90deg, var(--green-main), #26a69a);
+      color: var(--white);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-avatar {
+      width: 44px;
+      height: 44px;
+      background: var(--yellow-light);
+      border-radius: 50%;
+      border: 2px solid var(--yellow-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .header-title h2 {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .header-status {
+      font-size: 0.8rem;
+      opacity: 0.95;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #b9f6ca;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .btn-home {
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-home:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Panel Tombol Materi & Fitur */
+    .control-bar {
+      background: var(--yellow-light);
+      border-bottom: 2px solid #fff59d;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topic-group, .feature-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .group-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-right: 2px;
+    }
+
+    .pill-btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-mutualisme {
+      background: #c8e6c9;
+      color: #1b5e20;
+      border: 2px solid #81c784;
+    }
+
+    .btn-komensalisme {
+      background: #b3e5fc;
+      color: #01579b;
+      border: 2px solid #4fc3f7;
+    }
+
+    .btn-parasitisme {
+      background: #fff9c4;
+      color: #f57f17;
+      border: 2px solid #ffd54f;
+    }
+
+    .btn-tanya {
+      background: var(--blue-main);
+      color: var(--white);
+      border: 2px solid var(--blue-dark);
+    }
+
+    .btn-quiz {
+      background: var(--yellow-main);
+      color: #4e342e;
+      border: 2px solid var(--yellow-dark);
+    }
+
+    .btn-refleksi {
+      background: var(--green-main);
+      color: var(--white);
+      border: 2px solid var(--green-dark);
+    }
+
+    /* Ruang Percakapan */
+    .chat-area {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background-color: #f7fbf8;
+      background-image: radial-gradient(#dcedc8 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .message-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: 85%;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message-row.bot {
+      align-self: flex-start;
+    }
+
+    .message-row.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .bot .msg-avatar {
+      background: var(--green-light);
+      border: 2px solid var(--green-main);
+    }
+
+    .user .msg-avatar {
+      background: var(--blue-light);
+      border: 2px solid var(--blue-main);
+    }
+
+    .msg-bubble {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .bot .msg-bubble {
+      background: var(--white);
+      color: var(--text-dark);
+      border: 2px solid var(--green-soft);
+      border-bottom-left-radius: 4px;
+    }
+
+    .user .msg-bubble {
+      background: var(--blue-main);
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bubble ul {
+      margin: 8px 0 8px 20px;
+    }
+
+    .msg-bubble li {
+      margin-bottom: 4px;
+    }
+
+    .highlight-box {
+      background: var(--yellow-light);
+      border-left: 4px solid var(--yellow-dark);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    .typing-indicator {
+      display: none;
+      align-self: flex-start;
+      background: var(--white);
+      border: 2px solid var(--green-soft);
+      padding: 10px 16px;
+      border-radius: 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Saran Pertanyaan Cepat */
+    .quick-suggestions {
+      padding: 8px 16px;
+      background: #f1f8e9;
+      border-top: 1px solid #dcedc8;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .chip-suggest {
+      background: var(--white);
+      border: 1.5px solid #aed581;
+      color: var(--green-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .chip-suggest:hover {
+      background: var(--green-light);
+    }
+
+    /* Input Tanya AI */
+    .chat-input-bar {
+      padding: 12px 16px;
+      background: var(--white);
+      border-top: 2px solid var(--green-soft);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    #user-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 2px solid #b3e5fc;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #user-input:focus {
+      border-color: var(--blue-main);
+      box-shadow: 0 0 0 3px rgba(3, 155, 229, 0.15);
+    }
+
+    .btn-send {
+      background: linear-gradient(135deg, var(--blue-main), var(--blue-dark));
+      color: var(--white);
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(2, 119, 189, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-send:hover {
+      transform: scale(1.03);
+    }
+
+    /* ================= MODAL LATIHAN SOAL & REFLEKSI ================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 94, 32, 0.45);
+      backdrop-filter: blur(3px);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: var(--white);
+      width: 100%;
+      max-width: 560px;
+      border-radius: var(--radius-lg);
+      border: 4px solid var(--yellow-main);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      animation: popIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      background: linear-gradient(90deg, var(--yellow-main), #ffd54f);
+      color: #4e342e;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header.green-theme {
+      background: linear-gradient(90deg, var(--green-main), #66bb6a);
+      color: var(--white);
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.6);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    /* Quiz Styling */
+    .quiz-progress {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+    }
+
+    .quiz-question {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-option {
+      background: #f5f9f6;
+      border: 2px solid #c8e6c9;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--blue-light);
+      border-color: var(--blue-main);
+    }
+
+    .quiz-option.correct {
+      background: #c8e6c9;
+      border-color: var(--green-dark);
+      color: #1b5e20;
+    }
+
+    .quiz-option.wrong {
+      background: #ffebee;
+      border-color: #e57373;
+      color: #b71c1c;
+    }
+
+    .quiz-feedback {
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .quiz-feedback.good {
+      background: var(--green-light);
+      border: 2px solid var(--green-main);
+      color: #1b5e20;
+    }
+
+    .quiz-feedback.info {
+      background: var(--yellow-light);
+      border: 2px solid var(--yellow-dark);
+      color: #5d4037;
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-hint {
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      border: 2px solid #81d4fa;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn-next {
+      background: var(--green-main);
+      color: var(--white);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    /* Reflection Styling */
+    .eco-story {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue-main);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .reflection-textarea {
+      width: 100%;
+      min-height: 90px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #a5d6a7;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      margin: 10px 0;
+      resize: vertical;
+      outline: none;
+    }
+
+    .reflection-textarea:focus {
+      border-color: var(--green-main);
+    }
+
+    .reflection-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      #welcome-screen h1 { font-size: 1.8rem; }
+      .control-bar { padding: 10px; }
+      .pill-btn { padding: 6px 11px; font-size: 0.82rem; }
+      .message-row { max-width: 94%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- ==================== 1. HALAMAN PEMBUKA ==================== -->
+    <section id="welcome-screen">
+      <div class="mascot-badge" aria-hidden="true">
+        <!-- Ilustrasi Maskot Lucu Alam & AI -->
+        <svg width="74" height="74" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="34" r="20" fill="#43A047"/>
+          <path d="M32 14C32 14 40 4 50 8C50 8 48 18 32 14Z" fill="#81C784"/>
+          <path d="M32 14C32 14 24 4 14 8C14 8 16 18 32 14Z" fill="#66BB6A"/>
+          <rect x="20" y="25" width="24" height="16" rx="8" fill="#E1F5FE"/>
+          <circle cx="27" cy="33" r="3" fill="#0277BD"/>
+          <circle cx="37" cy="33" r="3" fill="#0277BD"/>
+          <path d="M28 45C30 47.5 34 47.5 36 45" stroke="#FFFDE7" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="badge-kelas">📚 IPAS Kelas V SD • Bab Ekosistem</span>
+      <h1>Sahabat Simbiosis AI</h1>
+      <p class="welcome-desc">
+        Halo, Sobat Cerdas! Yuk, belajar tentang <strong>Pola Interaksi Makhluk Hidup (Simbiosis)</strong> dengan cara yang seru! Kamu bisa mengobrol dengan AI, mencoba latihan soal, dan belajar cara menjaga keseimbangan alam kita.
+      </p>
+
+      <div class="feature-preview">
+        <div class="preview-card">
+          <span>🤝🌿🦟</span>
+          <h3>3 Jenis Simbiosis</h3>
+          <p>Pahami Mutualisme, Komensalisme, dan Parasitisme dengan contoh nyata.</p>
+        </div>
+        <div class="preview-card">
+          <span>💬</span>
+          <h3>Tanya AI</h3>
+          <p>Tanyakan apa saja seputar hubungan antarmakhluk hidup.</p>
+        </div>
+        <div class="preview-card">
+          <span>📝🌍</span>
+          <h3>Kuis & Refleksi</h3>
+          <p>Uji pemahamanmu dan pelajari cara menjaga keseimbangan ekosistem.</p>
+        </div>
+      </div>
+
+      <button class="btn-start" onclick="startApp()">Mulai Belajar Sekarang! 🚀</button>
+    </section>
+
+    <!-- ==================== 2. RUANG PERCAKAPAN UTAMA ==================== -->
+    <section id="app-screen">
+      <header class="app-header">
+        <div class="header-left">
+          <div class="header-avatar">🌱</div>
+          <div class="header-title">
+            <h2>Sahabat Simbiosis AI</h2>
+            <div class="header-status">
+              <span class="status-dot"></span> Siap menemanimu belajar IPAS Kelas V
+            </div>
+          </div>
+        </div>
+        <button class="btn-home" onclick="goHome()">🏠 Beranda</button>
+      </header>
+
+      <!-- 3. TOMBOL PILIHAN MATERI & FITUR -->
+      <div class="control-bar">
+        <div class="topic-group">
+          <span class="group-label">Materi:</span>
+          <button class="pill-btn btn-mutualisme" onclick="selectTopic('mutualisme')">🤝 Mutualisme</button>
+          <button class="pill-btn btn-komensalisme" onclick="selectTopic('komensalisme')">🌿 Komensalisme</button>
+          <button class="pill-btn btn-parasitisme" onclick="selectTopic('parasitisme')">🦟 Parasitisme</button>
+        </div>
+
+        <div class="feature-group">
+          <button class="pill-btn btn-tanya" onclick="focusTanyaAI()">💬 Tanya AI</button>
+          <button class="pill-btn btn-quiz" onclick="openQuiz()">📝 Latihan Soal</button>
+          <button class="pill-btn btn-refleksi" onclick="openReflection()">🌍 Refleksi</button>
+        </div>
+      </div>
+
+      <!-- Area Chat -->
+      <div class="chat-area" id="chat-area"></div>
+      <div class="typing-indicator" id="typing-indicator">Sahabat Simbiosis AI sedang mengetik...</div>
+
+      <!-- Saran Pertanyaan Cepat -->
+      <div class="quick-suggestions">
+        <button class="chip-suggest" onclick="askQuick('Apa itu simbiosis?')">Apa itu simbiosis?</button>
+        <button class="chip-suggest" onclick="askQuick('Apa contoh mutualisme lainnya?')">Contoh mutualisme lain?</button>
+        <button class="chip-suggest" onclick="askQuick('Apa dampak pestisida berlebihan?')">Dampak pestisida?</button>
+        <button class="chip-suggest" onclick="askQuick('Apa bedanya komensalisme dan parasitisme?')">Beda komensalisme & parasitisme?</button>
+      </div>
+
+      <!-- 4. INPUT & TOMBOL TANYA AI -->
+      <form class="chat-input-bar" onsubmit="handleUserSubmit(event)">
+        <input type="text" id="user-input" placeholder="Ketik pertanyaanmu tentang simbiosis di sini..." autocomplete="off" />
+        <button type="submit" class="btn-send">Tanya AI 🚀</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- ==================== 5. MODAL LATIHAN SOAL ==================== -->
+  <div class="modal-overlay" id="quiz-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📝 Latihan Soal Simbiosis</h3>
+        <button class="btn-close" onclick="closeQuiz()">✕</button>
+      </div>
+      <div class="modal-body" id="quiz-body">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. MODAL REFLEKSI EKOSISTEM ==================== -->
+  <div class="modal-overlay" id="reflection-modal">
+    <div class="modal-card" style="border-color: var(--green-main);">
+      <div class="modal-header green-theme">
+        <h3>🌍 Refleksi Menjaga Keseimbangan Alam</h3>
+        <button class="btn-close" onclick="closeReflection()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="eco-story">
+          <strong>Tahukah kamu? 🐝🌸</strong><br />
+          Jika manusia menyemprotkan <strong>pestisida berlebihan</strong> di kebun atau sawah, banyak serangga penyerbuk seperti <strong>lebah dan kupu-kupu</strong> ikut mati. Akibatnya, bunga sulit melakukan penyerbukan, tanaman gagal berbuah, dan keseimbangan ekosistem pun terganggu!
+        </div>
+        <p style="font-weight: 800; color: var(--green-dark); margin-bottom: 6px;">
+          Pertanyaan Refleksi:
+        </p>
+        <p style="font-size: 0.96rem; margin-bottom: 8px;">
+          Apa satu tindakan baik yang bisa kamu lakukan untuk membantu menjaga keseimbangan hubungan antarmakhluk hidup di sekitarmu?
+        </p>
+        <textarea id="reflection-text" class="reflection-textarea" placeholder="Tulis pendapat atau janjimu di sini..."></textarea>
+        <div class="reflection-chips">
+          <button type="button" class="chip-suggest" onclick="fillReflection('Saya tidak akan mengganggu atau menangkap kupu-kupu dan lebah di taman.')">🦋 Tidak ganggu serangga</button>
+          <button type="button" class="chip-suggest" onclick="fillReflection('Saya akan ikut menanam dan merawat bunga di halaman rumah.')">🌺 Merawat bunga</button>
+          <button type="button" class="chip-suggest" onclick="fillReflection('Saya mengingatkan keluarga agar tidak memakai pestisida berlebihan.')">🌱 Kurangi pestisida</button>
+        </div>
+        <div style="text-align: right;">
+          <button class="pill-btn btn-refleksi" style="padding: 11px 22px; font-size: 0.95rem;" onclick="submitReflection()">Kirim Refleksi 🌟</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ================= STATE APLIKASI =================
+    const chatArea = document.getElementById('chat-area');
+    const typingIndicator = document.getElementById('typing-indicator');
+    const userInput = document.getElementById('user-input');
+    let pendingChallenge = null; // Melacak pertanyaan lanjutan dari AI
+    let hasStarted = false;
+
+    // ================= NAVIGASI HALAMAN =================
+    function startApp() {
+      document.getElementById('welcome-screen').style.display = 'none';
+      document.getElementById('app-screen').style.display = 'flex';
+      if (!hasStarted) {
+        hasStarted = true;
+        addBotMessage(
+          `Halo, Sobat Cerdas! 👋 Aku <strong>Sahabat Simbiosis AI</strong>.<br><br>
+          Hari ini kita akan belajar tentang <strong>Simbiosis</strong>, yaitu hubungan erat antara dua makhluk hidup yang berbeda.<br><br>
+          Kamu bisa menekan tombol materi di atas (<strong>Mutualisme, Komensalisme, atau Parasitisme</strong>), atau langsung ketik pertanyaanmu di bawah ini ya! 😊`
+        );
+      }
+    }
+
+    function goHome() {
+      document.getElementById('app-screen').style.display = 'none';
+      document.getElementById('welcome-screen').style.display = 'block';
+    }
+
+    // ================= FUNGSI CHAT =================
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function scrollToBottom() {
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    function addUserMessage(text) {
+      const row = document.createElement('div');
+      row.className = 'message-row user';
+      row.innerHTML = `
+        <div class="msg-avatar">🧑‍🎓</div>
+        <div class="msg-bubble">${escapeHtml(text)}</div>
+      `;
+      chatArea.appendChild(row);
+      scrollToBottom();
+    }
+
+    function addBotMessage(htmlContent) {
+      const row = document.createElement('div');
+      row.className = 'message-row bot';
+      row.innerHTML = `
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-bubble">${htmlContent}</div>
+      `;
+      chatArea.appendChild(row);
+      scrollToBottom();
+    }
+
+    function botReplyWithDelay(htmlContent, delay = 600) {
+      typingIndicator.style.display = 'block';
+      scrollToBottom();
+      setTimeout(() => {
+        typingIndicator.style.display = 'none';
+        addBotMessage(htmlContent);
+      }, delay);
+    }
+
+    function focusTanyaAI() {
+      userInput.focus();
+      addBotMessage(`Silakan ketik pertanyaanmu di kotak bawah lalu tekan <strong>Tanya AI 🚀</strong> ya! Misalnya: <em>"Kenapa nyamuk merugikan manusia?"</em> atau <em>"Apa dampak pestisida berlebihan?"</em>`);
+    }
+
+    function askQuick(question) {
+      userInput.value = question;
+      handleUserSubmit(new Event('submit'));
+    }
+
+    // ================= PILIHAN MATERI =================
+    function selectTopic(topic) {
+      if (topic === 'mutualisme') {
+        addUserMessage('Aku ingin belajar Simbiosis Mutualisme');
+        pendingChallenge = 'mutualisme_check';
+        botReplyWithDelay(`
+          <strong>1. Simbiosis Mutualisme (Saling Menguntungkan 🤝)</strong><br>
+          Ini adalah hubungan antara dua makhluk hidup yang <strong>keduanya sama-sama mendapat keuntungan</strong>!<br>
+          <ul>
+            <li><strong>Kupu-kupu dan bunga:</strong> Kupu-kupu mendapat nektar manis untuk dimakan, sedangkan bunga terbantu proses penyerbukannya.</li>
+            <li><strong>Burung jalak dan kerbau:</strong> Burung jalak kenyang memakan kutu, dan kulit kerbau menjadi bersih serta tidak gatal lagi.</li>
+          </ul>
+          <div class="highlight-box">
+            <strong>Tantangan Kecil:</strong> Menurutmu, bagaimana dengan hubungan <strong>lebah dan bunga</strong>? Apakah itu mutualisme atau bukan? Coba ketik jawabanmu! 🐝
+          </div>
+        `);
+      } else if (topic === 'komensalisme') {
+        addUserMessage('Aku ingin belajar Simbiosis Komensalisme');
+        pendingChallenge = 'komensalisme_check';
+        botReplyWithDelay(`
+          <strong>2. Simbiosis Komensalisme (Satu Untung, Satu Tidak Terpengaruh 🌿)</strong><br>
+          Hubungan ketika satu makhluk hidup mendapat keuntungan, sedangkan makhluk hidup lainnya <strong>tidak dirugikan maupun diuntungkan</strong>.<br>
+          <ul>
+            <li><strong>Anggrek dan pohon mangga:</strong> Anggrek menempel di batang pohon agar mendapat sinar matahari, tetapi pohon mangga tidak terganggu karena anggrek bisa membuat makanannya sendiri.</li>
+            <li><strong>Ikan remora dan ikan hiu:</strong> Ikan remora mendapat sisa makanan dan perlindungan di dekat hiu, sedangkan hiu tidak merasa rugi maupun untung.</li>
+          </ul>
+          <div class="highlight-box">
+            <strong>Tanya balik nih:</strong> Apakah pohon mangga merasa rugi saat ditempeli tanaman anggrek? Jawab <em>"Ya"</em> atau <em>"Tidak"</em> ya! 😊
+          </div>
+        `);
+      } else if (topic === 'parasitisme') {
+        addUserMessage('Aku ingin belajar Simbiosis Parasitisme');
+        pendingChallenge = 'parasitisme_check';
+        botReplyWithDelay(`
+          <strong>3. Simbiosis Parasitisme (Satu Untung, Satu Rugi 🦟)</strong><br>
+          Hubungan ketika satu makhluk hidup mendapat keuntungan, sedangkan makhluk hidup lainnya <strong>mengalami kerugian</strong>.<br>
+          <ul>
+            <li><strong>Benalu dan pohon mangga:</strong> Benalu menyerap air dan zat makanan dari pohon mangga, sehingga pertumbuhan pohon mangga terganggu.</li>
+            <li><strong>Nyamuk dan manusia:</strong> Nyamuk mendapat darah sebagai makanannya, sedangkan manusia merasa gatal dan bisa terkena penyakit seperti demam berdarah.</li>
+          </ul>
+          <div class="highlight-box">
+            <strong>Tebak yuk!</strong> Jika seekor <strong>kutu</strong> hidup di tubuh anjing dan mengisap darahnya, siapa yang dirugikan? 🐶
+          </div>
+        `);
+      }
+    }
+
+    // ================= OTAK CHATBOT EDUKATIF (TANYA AI) =================
+    function handleUserSubmit(e) {
+      e.preventDefault();
+      const rawText = userInput.value.trim();
+      if (!rawText) return;
+
+      addUserMessage(rawText);
+      userInput.value = '';
+      const response = generateEducationalReply(rawText);
+      botReplyWithDelay(response);
+    }
+
+    function generateEducationalReply(input) {
+      const q = input.toLowerCase();
+
+      // Cek apakah siswa bertanya topik baru terlebih dahulu
+      const isNewTopicQuestion =
+        q.includes('apa itu') || q.includes('jelaskan') || q.includes('contoh') ||
+        q.includes('beda') || q.includes('perbedaan') || q.includes('dampak') ||
+        q.includes('pestisida') || q.includes('ekosistem') || q.includes('komensalisme') ||
+        q.includes('parasitisme') || (q.includes('mutualisme') && pendingChallenge !== 'mutualisme_check');
+
+      // 1. Evaluasi Tantangan Mini jika tidak sedang bertanya topik baru
+      if (pendingChallenge && !isNewTopicQuestion) {
+        if (pendingChallenge === 'mutualisme_check') {
+          if (q.includes('ya') || q.includes('iya') || q.includes('benar') || q.includes('betul') || q.includes('mutualisme') || q.includes('untung')) {
+            pendingChallenge = null;
+            return `Wah, hebat sekali! 🎉 Jawabanmu tepat! <strong>Lebah dan bunga</strong> adalah contoh <strong>Simbiosis Mutualisme</strong>. Lebah mendapat nektar, dan bunga terbantu penyerbukannya. Keren!`;
+          } else if (q.includes('tidak') || q.includes('bukan') || q.includes('rugi')) {
+            return `Hampir tepat, coba pikirkan lagi ya! 💡 Saat lebah hinggap di bunga, lebah dapat makanan (nektar), lalu serbuk sari menempel di kaki lebah dan membantu bunga berbuah. Jadi apakah keduanya sama-sama untung? Coba jawab lagi! 😊`;
+          }
+        }
+
+        if (pendingChallenge === 'komensalisme_check') {
+          if (q.includes('tidak') || q.includes('nggak') || q.includes('gak') || q.includes('enggak')) {
+            pendingChallenge = null;
+            return `Pintar! 🌟 Benar sekali, pohon mangga <strong>tidak rugi</strong> karena anggrek hanya menumpang tempat dan tidak mencuri makanan pohon mangga. Itulah ciri <strong>Komensalisme</strong>!`;
+          } else if (q.includes('ya') || q.includes('iya') || q.includes('rugi')) {
+            return `Coba diingat lagi yuk! 💡 Anggrek punya daun hijau dan bisa berfotosintesis (memasak makanan sendiri), jadi ia tidak mengambil makanan dari pohon mangga. Jadi, apakah pohon mangga dirugikan? 😉`;
+          }
+        }
+
+        if (pendingChallenge === 'parasitisme_check') {
+          if (q.includes('anjing')) {
+            pendingChallenge = null;
+            return `Tepat sekali! 👏 <strong>Anjing</strong> yang dirugikan karena darahnya diisap dan kulitnya jadi gatal, sedangkan kutu untung karena mendapat makanan. Itu contoh <strong>Simbiosis Parasitisme</strong>!`;
+          } else if (q.includes('kutu')) {
+            return `Eits, coba perhatikan lagi! 💡 Kutu mendapat makanan dari darah anjing, berarti kutu merasa untung. Nah, kalau begitu siapa yang tubuhnya digigit dan dirugikan? 🐶`;
+          }
+        }
+      }
+
+      // 2. Penjelasan Perbedaan Ketiga Simbiosis
+      if (q.includes('beda') || q.includes('perbedaan')) {
+        pendingChallenge = null;
+        return `
+          Supaya mudah diingat, ini perbedaan singkatnya:
+          <ul>
+            <li>🤝 <strong>Mutualisme:</strong> Untung – Untung (Keduanya senang). Contoh: kupu-kupu & bunga.</li>
+            <li>🌿 <strong>Komensalisme:</strong> Untung – Tidak terpengaruh (Satu untung, satu biasa saja). Contoh: anggrek & pohon.</li>
+            <li>🦟 <strong>Parasitisme:</strong> Untung – Rugi (Satu untung, satu rugi). Contoh: nyamuk & manusia.</li>
+          </ul>
+          Mudah kan? 😊
+        `;
+      }
+
+      // 3. Pengertian Simbiosis Umum
+      if (q.includes('apa itu simbiosis') || q === 'simbiosis' || q.includes('pengertian simbiosis')) {
+        pendingChallenge = null;
+        return `<strong>Simbiosis</strong> adalah hubungan hidup yang sangat erat antara dua makhluk hidup yang berbeda jenis di suatu ekosistem. Ada 3 jenis utama yang kita pelajari di kelas V SD, yaitu <strong>Mutualisme</strong>, <strong>Komensalisme</strong>, dan <strong>Parasitisme</strong>. 🌱`;
+      }
+
+      // 4. Dampak Ketidakseimbangan Ekosistem & Pestisida
+      if (q.includes('pestisida') || q.includes('ekosistem') || q.includes('seimbang') || q.includes('keseimbangan') || q.includes('serangga') || q.includes('penyerbuk') || q.includes('dampak')) {
+        pendingChallenge = null;
+        return `
+          Pertanyaan bagus sekali! 🌍<br><br>
+          Jika hubungan antarmakhluk hidup tidak seimbang, seluruh alam bisa terkena dampaknya. Misalnya, penggunaan <strong>pestisida berlebihan</strong> dapat membunuh serangga penyerbuk seperti <strong>kupu-kupu dan lebah</strong>.<br><br>
+          Akibatnya, bunga sulit melakukan penyerbukan, tanaman buah berkurang, dan hewan atau manusia pun kekurangan bahan makanan. Yuk, jaga keseimbangan alam kita! 🐝🌸
+        `;
+      }
+
+      // 5. Pertanyaan Spesifik Mutualisme & Contoh Lain
+      if (q.includes('mutualisme') || q.includes('kupu') || q.includes('jalak') || q.includes('kerbau') || q.includes('lebah')) {
+        pendingChallenge = null;
+        return `
+          <strong>Simbiosis Mutualisme</strong> adalah hubungan yang saling menguntungkan 🤝.<br>
+          Selain <strong>kupu-kupu & bunga</strong> serta <strong>burung jalak & kerbau</strong>, contoh lainnya adalah:
+          <ul>
+            <li><strong>Ikan badut dan anemon laut:</strong> Ikan badut terlindung dari pemangsa, sedangkan anemon laut dibantu bersih-bersih dari kotoran oleh ikan badut.</li>
+            <li><strong>Lebah dan bunga:</strong> Lebah dapat nektar, bunga terbantu penyerbukannya.</li>
+          </ul>
+        `;
+      }
+
+      // 6. Pertanyaan Spesifik Komensalisme & Contoh Lain
+      if (q.includes('komensalisme') || q.includes('anggrek') || q.includes('remora') || q.includes('hiu')) {
+        pendingChallenge = null;
+        return `
+          <strong>Simbiosis Komensalisme</strong> terjadi saat satu makhluk hidup untung dan yang satunya tidak rugi maupun untung 🌿.<br>
+          Contohnya:
+          <ul>
+            <li><strong>Anggrek dan pohon:</strong> Anggrek menumpang tempat agar terkena sinar matahari, pohon tidak terganggu.</li>
+            <li><strong>Ikan remora dan hiu:</strong> Remora mendapat sisa makanan & perlindungan, hiu tidak dirugikan.</li>
+            <li><strong>Tumbuhan sirih dan pohon inang:</strong> Sirih merambat agar dapat cahaya matahari tanpa merusak pohon.</li>
+          </ul>
+        `;
+      }
+
+      // 7. Pertanyaan Spesifik Parasitisme & Contoh Lain
+      if (q.includes('parasitisme') || q.includes('benalu') || q.includes('nyamuk') || q.includes('kutu') || q.includes('cacing')) {
+        pendingChallenge = null;
+        return `
+          <strong>Simbiosis Parasitisme</strong> terjadi ketika satu pihak untung dan pihak lainnya dirugikan 🦟.<br>
+          Contohnya:
+          <ul>
+            <li><strong>Benalu dan pohon mangga:</strong> Benalu mengambil air dan makanan dari pohon mangga hingga pohon bisa layu.</li>
+            <li><strong>Nyamuk dan manusia:</strong> Nyamuk mengisap darah, manusia gatal dan berisiko sakit.</li>
+            <li><strong>Tali putri dan tanaman pagar:</strong> Tali putri menyerap sari makanan inangnya.</li>
+          </ul>
+        `;
+      }
+
+      // 8. Sapaan & Apresiasi
+      if (q.includes('halo') || q.includes('hai') || q.includes('pagi') || q.includes('siang') || q.includes('sore')) {
+        return `Halo juga, Sobat Cerdas! 👋 Senang bertemu denganmu. Yuk pilih tombol materi di atas atau tanya aku tentang <strong>simbiosis</strong>!`;
+      }
+
+      if (q.includes('terima kasih') || q.includes('makasih')) {
+        return `Sama-sama! 😊 Terus semangat belajar IPAS ya, kamu hebat!`;
+      }
+
+      // 9. Fallback Ramah jika di luar topik
+      pendingChallenge = null;
+      return `
+        Wah, pertanyaan yang menarik! Namun saat ini aku khusus membantu kamu belajar materi <strong>IPAS Kelas V SD tentang Simbiosis dan Keseimbangan Ekosistem</strong> 🌱.<br><br>
+        Coba tanyakan hal seperti:
+        <ul>
+          <li><em>"Apa contoh mutualisme?"</em></li>
+          <li><em>"Mengapa benalu merugikan pohon mangga?"</em></li>
+          <li><em>"Apa dampak pestisida berlebihan bagi alam?"</em></li>
+        </ul>
+      `;
+    }
+
+    // ================= FITUR LATIHAN SOAL (KUIS) =================
+    const quizData = [
+      {
+        question: "Kupu-kupu mengisap nektar dari bunga, sedangkan bunga terbantu proses penyerbukannya. Hubungan ini termasuk simbiosis...",
+        options: ["Simbiosis Mutualisme", "Simbiosis Komensalisme", "Simbiosis Parasitisme"],
+        answer: 0,
+        hint: "Petunjuk: Perhatikan apakah kupu-kupu dan bunga sama-sama senang dan mendapat manfaat? 🤝",
+        explanation: "Benar! Keduanya saling menguntungkan: kupu-kupu dapat makanan dan bunga terbantu penyerbukannya."
+      },
+      {
+        question: "Anggrek menempel di batang pohon mangga untuk mendapat sinar matahari, sedangkan pohon mangga tidak dirugikan maupun diuntungkan. Hubungan ini disebut...",
+        options: ["Simbiosis Parasitisme", "Simbiosis Mutualisme", "Simbiosis Komensalisme"],
+        answer: 2,
+        hint: "Petunjuk: Satu pihak untung (anggrek), tapi pihak lain (pohon mangga) biasa saja dan tidak rugi. 🌿",
+        explanation: "Tepat! Anggrek membuat makanan sendiri dan hanya menumpang tempat, jadi termasuk Simbiosis Komensalisme."
+      },
+      {
+        question: "Manakah di bawah ini yang merupakan contoh Simbiosis Parasitisme?",
+        options: ["Burung jalak dan kerbau", "Benalu dan pohon mangga", "Ikan remora dan ikan hiu"],
+        answer: 1,
+        hint: "Petunjuk: Cari pasangan di mana salah satunya mencuri makanan dan merugikan yang lain! 🦟",
+        explanation: "Hebat! Benalu menyerap air dan zat hara dari pohon mangga sehingga pohon mangga dirugikan."
+      },
+      {
+        question: "Ikan remora berenang di dekat ikan hiu untuk mendapatkan sisa makanan dan perlindungan. Ikan hiu tidak merasa terganggu. Ini adalah contoh...",
+        options: ["Simbiosis Komensalisme", "Simbiosis Mutualisme", "Simbiosis Parasitisme"],
+        answer: 0,
+        hint: "Petunjuk: Ikan remora untung, sedangkan ikan hiu tidak diuntungkan dan tidak dirugikan. 🦈",
+        explanation: "Mantap! Karena hanya ikan remora yang untung dan hiu tidak dirugikan, ini adalah Simbiosis Komensalisme."
+      },
+      {
+        question: "Apa yang terjadi jika penggunaan pestisida berlebihan menyebabkan lebah dan kupu-kupu berkurang?",
+        options: [
+          "Bunga akan tumbuh jauh lebih cepat",
+          "Penyerbukan terganggu sehingga tanaman sulit berbuah",
+          "Tidak ada pengaruh apa-apa pada ekosistem"
+        ],
+        answer: 1,
+        hint: "Petunjuk: Ingat tugas penting lebah dan kupu-kupu saat hinggap di bunga! 🐝🌸",
+        explanation: "Benar sekali! Berkurangnya serangga penyerbuk membuat penyerbukan terganggu dan keseimbangan ekosistem rusak."
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+
+    function openQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quiz-modal').style.display = 'flex';
+      renderQuizQuestion();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quiz-modal').style.display = 'none';
+    }
+
+    function renderQuizQuestion() {
+      const body = document.getElementById('quiz-body');
+      if (currentQuizIndex >= quizData.length) {
+        const stars = quizScore >= 4 ? '⭐⭐⭐' : quizScore >= 2 ? '⭐⭐' : '⭐';
+        body.innerHTML = `
+          <div style="text-align: center; padding: 10px 0;">
+            <div style="font-size: 3rem; margin-bottom: 10px;">${stars}</div>
+            <h3 style="color: var(--green-dark); margin-bottom: 8px;">Latihan Soal Selesai!</h3>
+            <p style="font-size: 1.05rem; margin-bottom: 16px;">
+              Kamu menjawab benar <strong>${quizScore} dari ${quizData.length}</strong> soal!
+            </p>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">
+              ${quizScore === 5 ? 'Luar biasa! Kamu sudah sangat paham materi Simbiosis!' : 'Bagus sekali usahamu! Terus belajar bersama Sahabat Simbiosis AI ya!'}
+            </p>
+            <button class="pill-btn btn-refleksi" style="padding: 10px 22px;" onclick="finishQuizToChat()">Selesai & Lanjut Chat 💬</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizData[currentQuizIndex];
+      body.innerHTML = `
+        <div class="quiz-progress">Soal ${currentQuizIndex + 1} dari ${quizData.length}</div>
+        <div class="quiz-question">${item.question}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button class="quiz-option" id="opt-${idx}" onclick="checkQuizAnswer(${idx})">${String.fromCharCode(65 + idx)}. ${opt}</button>
+          `).join('')}
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <div class="quiz-actions">
+          <button class="btn-hint" id="btn-hint" onclick="showQuizHint()">💡 Butuh Petunjuk?</button>
+          <button class="btn-next" id="btn-next" onclick="nextQuizQuestion()">Soal Berikutnya ➡️</button>
+        </div>
+      `;
+    }
+
+    function showQuizHint() {
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.className = 'quiz-feedback info';
+      feedback.style.display = 'block';
+      feedback.innerHTML = quizData[currentQuizIndex].hint;
+    }
+
+    function checkQuizAnswer(selectedIdx) {
+      const item = quizData[currentQuizIndex];
+      const feedback = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('btn-next');
+      const hintBtn = document.getElementById('btn-hint');
+
+      // Kunci semua tombol pilihan
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${idx}`);
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add('correct');
+        }
+      });
+
+      if (selectedIdx === item.answer) {
+        quizScore++;
+        feedback.className = 'quiz-feedback good';
+        feedback.innerHTML = `🎉 <strong>Hebat!</strong> ${item.explanation}`;
+      } else {
+        document.getElementById(`opt-${selectedIdx}`).classList.add('wrong');
+        feedback.className = 'quiz-feedback info';
+        feedback.innerHTML = `😊 <strong>Belum tepat, tidak apa-apa!</strong> Jawaban yang benar adalah <strong>${item.options[item.answer]}</strong>. ${item.explanation}`;
+      }
+
+      feedback.style.display = 'block';
+      hintBtn.style.display = 'none';
+      nextBtn.style.display = 'inline-block';
+      if (currentQuizIndex === quizData.length - 1) {
+        nextBtn.textContent = 'Lihat Nilai 🏆';
+      }
+    }
+
+    function nextQuizQuestion() {
+      currentQuizIndex++;
+      renderQuizQuestion();
+    }
+
+    function finishQuizToChat() {
+      closeQuiz();
+      addUserMessage(`Aku baru saja menyelesaikan Latihan Soal dengan skor ${quizScore}/${quizData.length}!`);
+      botReplyWithDelay(
+        `Wah, selamat atas usahamu! 🎉 Kamu berhasil mendapat nilai <strong>${quizScore} dari ${quizData.length}</strong>.<br>
+        Ingat terus ya: menjaga interaksi makhluk hidup berarti menjaga alam kita tetap lestari. Jangan lupa coba tombol <strong>🌍 Refleksi</strong> juga ya! 🌟`
+      );
+    }
+
+    // ================= FITUR REFLEKSI EKOSISTEM =================
+    function openReflection() {
+      document.getElementById('reflection-modal').style.display = 'flex';
+    }
+
+    function closeReflection() {
+      document.getElementById('reflection-modal').style.display = 'none';
+    }
+
+    function fillReflection(text) {
+      document.getElementById('reflection-text').value = text;
+    }
+
+    function submitReflection() {
+      const val = document.getElementById('reflection-text').value.trim();
+      if (!val) {
+        alert('Yuk tulis dulu satu tindakan baikmu atau pilih salah satu ide di bawah kotak teks! 🌱');
+        return;
+      }
+      document.getElementById('reflection-text').value = '';
+      closeReflection();
+      addUserMessage(`Refleksiku: "${val}"`);
+      botReplyWithDelay(`
+        MasyaAllah / Keren sekali niat baikmu! 🌍💚<br>
+        Tindakan sederhana seperti yang kamu tulis sangat berarti untuk menjaga keseimbangan ekosistem.<br><br>
+        <div class="highlight-box">
+          <strong>Rangkuman Belajar Kita:</strong><br>
+          • <strong>Mutualisme</strong>: saling menguntungkan.<br>
+          • <strong>Komensalisme</strong>: satu untung, satu tidak terpengaruh.<br>
+          • <strong>Parasitisme</strong>: satu untung, satu rugi.<br>
+          • Semua makhluk hidup saling terhubung, jadi kita harus menjaga alam agar tetap seimbang! 🦋🌿
+        </div>
+      `);
+    }
+  </script>
+</body>
+</html>
