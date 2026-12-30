@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petualangan Simbiosis | IPAS Kelas V</title>
+<style>
+:root {
+  --green: #247a45;
+  --dark: #174d32;
+  --light: #eff8ed;
+  --yellow: #ffe49a;
+  --blue: #dff2fa;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #294335;
+  background: #f7fbf4;
+  line-height: 1.6;
+}
+header {
+  background: var(--white);
+  padding: 14px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #00000012;
+}
+.logo { font-size: 21px; font-weight: bold; color: var(--green); }
+nav { display: flex; gap: 16px; flex-wrap: wrap; }
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: bold;
+  font-size: 13px;
+}
+nav a:hover { color: #e49b26; }
+.hero {
+  padding: 65px 8%;
+  text-align: center;
+  background: linear-gradient(135deg,#dff3df,#e6f5fb,#fff2cf);
+}
+.hero h1 {
+  font-size: clamp(32px,5vw,52px);
+  color: var(--dark);
+  margin: 8px 0;
+}
+.hero p { max-width: 680px; margin: 12px auto 24px; }
+.tag {
+  display: inline-block;
+  background: white;
+  color: var(--green);
+  padding: 7px 16px;
+  border-radius: 25px;
+  font-weight: bold;
+}
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 25px;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px;
+}
+.btn:hover { background: var(--dark); }
+section { padding: 48px 8%; }
+.section-title { text-align: center; color: var(--dark); margin-bottom: 28px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 3px 15px #0000000d;
+  border: 1px solid #e1eddf;
+}
+.card h3 { color: var(--green); margin-top: 5px; }
+.icon { font-size: 35px; }
+.soft { background: var(--light); }
+.lesson {
+  padding: 18px;
+  margin: 12px 0;
+  background: white;
+  border-radius: 12px;
+  border-left: 5px solid #62a66a;
+}
+.action {
+  text-align: center;
+  background: #e8f4e8;
+  border-radius: 18px;
+  padding: 25px;
+}
+.note { color: #617568; font-size: 13px; }
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 28px;
+  text-align: center;
+}
+@media(max-width:650px) {
+  header { flex-direction: column; gap: 10px; }
+  nav { justify-content: center; }
+  section { padding: 35px 5%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌿 Petualangan Simbiosis</div>
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#materi">Materi</a>
+    <a href="#media">Media</a>
+    <a href="#kuis">Kuis</a>
+    <a href="#ai">Sahabat AI</a>
+    <a href="#evaluasi">Evaluasi</a>
+  </nav>
+</header>
+
+<section class="hero" id="beranda">
+  <span class="tag">📚 IPAS Kelas V SD</span>
+  <h1>Petualangan Simbiosis 🌼</h1>
+  <h2>Jelajahi Hubungan Makhluk Hidup!</h2>
+  <p>
+    Halo, Sobat Cerdas! Yuk, pelajari hubungan antarmakhluk hidup,
+    kenali tiga jenis simbiosis, dan temukan cara menjaga
+    keseimbangan ekosistem.
+  </p>
+  <a class="btn" href="#materi">Mulai Belajar 🚀</a>
+</section>
+
+<section id="materi">
+  <h2 class="section-title">🌱 Mengenal Tiga Jenis Simbiosis</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🦋🌸</div>
+      <h3>Mutualisme</h3>
+      <p>Kedua makhluk hidup saling memperoleh keuntungan.</p>
+      <p><b>Contoh:</b> kupu-kupu dan bunga. Kupu-kupu memperoleh nektar, sedangkan bunga terbantu dalam penyerbukan.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌳🌺</div>
+      <h3>Komensalisme</h3>
+      <p>Satu makhluk hidup memperoleh keuntungan, sedangkan yang lain tidak dirugikan maupun diuntungkan.</p>
+      <p><b>Contoh:</b> anggrek dan pohon tempat menempel.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌿🌳</div>
+      <h3>Parasitisme</h3>
+      <p>Satu makhluk hidup memperoleh keuntungan, sedangkan makhluk hidup lainnya dirugikan.</p>
+      <p><b>Contoh:</b> benalu dan pohon mangga.</p>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <h2 class="section-title">🔎 Mengapa Keseimbangan Ekosistem Penting?</h2>
+  <div class="lesson">
+    <b>🐝 Berkurangnya serangga penyerbuk</b>
+    <p>Penggunaan pestisida secara berlebihan dapat mengganggu populasi kupu-kupu dan lebah. Akibatnya, penyerbukan beberapa bunga dapat berkurang.</p>
+  </div>
+  <div class="lesson">
+    <b>🌳 Menjaga habitat makhluk hidup</b>
+    <p>Lingkungan yang terjaga membantu makhluk hidup memperoleh makanan, tempat tinggal, dan ruang untuk berkembang biak.</p>
+  </div>
+  <div class="lesson">
+    <b>🌻 Tindakan menjaga alam</b>
+    <p>Menanam tumbuhan berbunga, melindungi habitat, dan mengurangi penggunaan pestisida berlebihan merupakan contoh tindakan menjaga keseimbangan ekosistem.</p>
+  </div>
+</section>
+
+<section id="media">
+  <h2 class="section-title">🎬 Media Pembelajaran</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Presentasi Interaktif</h3>
+      <p>Pelajari materi melalui presentasi digital.</p>
+      <a class="btn" href="#kontak">Buka Presentasi</a>
+    </div>
+    <div class="card">
+      <div class="icon">🎥</div>
+      <h3>Video Pembelajaran</h3>
+      <p>Amati contoh simbiosis melalui video.</p>
+      <a class="btn" href="#kontak">Buka Video</a>
+    </div>
+  </div>
+  <p class="note">Tautan presentasi dan video akan ditambahkan setelah produk tersedia.</p>
+</section>
+
+<section class="soft" id="kuis">
+  <h2 class="section-title">🎮 Belajar Sambil Bermain</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">📝</div>
+      <h3>Kuis Quizizz</h3>
+      <p>Uji pemahamanmu melalui asesmen interaktif.</p>
+      <a class="btn" href="#kontak">Mulai Kuis</a>
+    </div>
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3>Petualangan Wordwall</h3>
+      <p>Selesaikan lima misi detektif simbiosis.</p>
+      <a class="btn" href="#kontak">Mulai Misi</a>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <h2 class="section-title">🤖 Sahabat Simbiosis AI</h2>
+  <div class="action">
+    <h3>Ayo bertanya kepada Sahabat Simbiosis AI!</h3>
+    <p>Tanyakan materi, cari contoh, dan dapatkan bantuan belajar.</p>
+    <a class="btn" href="#kontak">Buka Chatbot AI</a>
+  </div>
+</section>
+
+<section class="soft" id="evaluasi">
+  <h2 class="section-title">📋 Evaluasi Pembelajaran</h2>
+  <div class="action">
+    <h3>Smart Assessment Simbiosis</h3>
+    <p>Kerjakan evaluasi untuk mengetahui pemahamanmu tentang simbiosis.</p>
+    <a class="btn" href="#kontak">Mulai Evaluasi</a>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">🎨 Tantangan Karya Kreatif</h2>
+  <div class="card">
+    <p>Buatlah poster, gambar, atau cerita singkat tentang salah satu jenis simbiosis. Jelaskan hubungan kedua makhluk hidup dan manfaatnya bagi lingkungan.</p>
+    <p><b>Misi:</b> Jadilah Penjaga Keseimbangan Alam!</p>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="action">
+    <h2>🌍 Selamat Belajar, Sobat Cerdas!</h2>
+    <p>Kenali hubungan makhluk hidup dan ikut menjaga alam sekitar kita.</p>
+    <a class="btn" href="#beranda">Kembali ke Beranda ↑</a>
+  </div>
+</section>
+
+<footer>
+  <b>Petualangan Simbiosis</b>
+  <p>Media Pembelajaran IPAS Kelas V SD</p>
+  <p>Materi Pola Interaksi Makhluk Hidup (Simbiosis)</p>
+</footer>
+
+</body>
+</html>
